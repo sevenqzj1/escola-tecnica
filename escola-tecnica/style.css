@@ -9,7 +9,7 @@
     --line: #d5e2f3;
 }
 
-/* configurações gerais */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -47,7 +47,6 @@ img {
     padding: 0 24px;
 }
 
-/* títulos */
 .title {
     position: relative;
     font-size: 1.6rem;
@@ -77,7 +76,7 @@ img {
     transform: translateX(-50%);
 }
 
-/* topo */
+
 .topbar {
     background: var(--navy);
     color: #fff;
@@ -136,7 +135,7 @@ img {
     background: var(--blue);
 }
 
-/* banner principal */
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -195,7 +194,7 @@ img {
     transition: filter .2s;
 }
 
-/* cursos */
+
 .cursos {
     background: linear-gradient(#f4f9ff, #e9f2fc);
     padding: 28px 0 30px;
@@ -320,7 +319,6 @@ img {
     box-shadow: 0 4px 14px rgba(18, 40, 90, .15);
 }
 
-/* tabela */
 .grades {
     background: var(--bg);
     padding: 22px 0 26px;
@@ -489,7 +487,8 @@ form textarea {
     outline-offset: 2px;
 }
 
-/* rodapé */
+
+
 .footer {
     background: var(--navy-dark);
     color: #fff;
