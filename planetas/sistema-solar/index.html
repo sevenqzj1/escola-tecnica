@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar</title>
+
+    <!-- Fonte carregada pelo HTML (mais confiável que @import no CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-primaria: #f2f28d;
+    --cor-texto: #f4f6fb;
+    --cor-fundo: #0a0c1a;
+    --cor-card: #151a33;
+    --fonte-base: "Fredoka", "Varela Round", "Nunito", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0a0c1a;
+    background: var(--cor-fundo, #0a0c1a);
+    color: #f4f6fb;
+    font-family: "Fredoka", "Varela Round", "Nunito", Arial, sans-serif;
+    font-family: var(--fonte-base);
+}
+
+/* ---------- HERO COM VÍDEO DE FUNDO ---------- */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #0a0c1a; /* se o vídeo falhar, fica escuro (e não branco) */
+}
+
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* camada escura para o texto ficar legível (fica acima do vídeo) */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(5, 7, 25, .7), rgba(5, 7, 25, .1));
+}
+
+header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+}
+
+.titulo {
+    display: flex;
+    gap: 10px;
+}
+
+.titulo h1 {
+    font-size: 36px;
+}
+
+.t1 {
+    color: #f4f6fb;
+    color: var(--cor-texto, #f4f6fb);
+}
+
+.t2 {
+    color: #f2f28d;
+    color: var(--cor-primaria, #f2f28d);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: #f2f28d;
+    color: var(--cor-primaria, #f2f28d);
+    text-decoration: none;
+    font-size: 22px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.frase {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    margin: auto 10% auto 10%;
+    font-size: 40px;
+}
+
+.frase h1 {
+    font-size: 1em;
+    line-height: 1.2;
+}
+
+/* ---------- CARDS ---------- */
+.sobre {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 30px;
+    background: #0a0c1a;
+    background: var(--cor-fundo, #0a0c1a);
+}
+
+.card {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #151a33;
+    background: var(--cor-card, #151a33);
+    color: #f4f6fb;
+    color: var(--cor-texto, #f4f6fb);
+}
+
+.card img {
+    width: 50%;
+    height: 250px;
+    object-fit: contain;   /* mostra o planeta inteiro, sem cortar */
+    background: #000;
+    border-radius: 10px;
+}
+
+.frase_card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 2%;
+}
+
+.frase_card h3 {
+    font-size: 36px;
+}
+
+.frase_card p {
+    font-size: 22px;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 1200px) {
+    .sobre {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 100%;
+    }
+
+    header {
+        padding: 24px 30px;
+    }
+
+    .frase {
+        font-size: 28px;
+    }
+
+    .frase_card h3 {
+        font-size: 28px;
+    }
+
+    .frase_card p {
+        font-size: 18px;
+    }
+}
+
+
+/* ---------- AVISO DE DIAGNÓSTICO (pode apagar depois) ---------- */
+#aviso {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 99;
+    max-width: min(560px, calc(100% - 24px));
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #000c;
+    color: #fff;
+    font: 14px/1.4 Arial, sans-serif;
+}
+#aviso.erro {
+    background: #b3261e;
+}
+#aviso[hidden] {
+    display: none;
+}
+    </style>
+</head>
+
+<body>
+    <div id="aviso">Versão 3 carregada. Verificando o vídeo…</div>
+
+    <section class="hero" id="inicio">
+
+        <!-- Vídeo de fundo -->
+        <video id="video-fundo" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+            <source src="video/planetas.mp4?v=3" type="video/mp4">
+        </video>
+
+        <header>
+            <div class="titulo">
+                <h1 class="t1">Sistema</h1>
+                <h1 class="t2">Solar</h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#planetas">Planetas</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="frase">
+            <h1 class="t1">Oito mundos,</h1>
+            <h1 class="t2">girando ao redor de uma única estrela</h1>
+        </div>
+    </section>
+
+    <section class="sobre" id="planetas">
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_in_true_color.jpg?width=600"
+                alt="Foto do planeta Mercúrio" loading="lazy">
+            <div class="frase_card">
+                <h3>Mercúrio</h3>
+                <p>O menor planeta e o mais próximo do Sol. Um ano lá dura só 88 dias terrestres.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Venus-real_color.jpg?width=600"
+                alt="Foto do planeta Vênus" loading="lazy">
+            <div class="frase_card">
+                <h3>Vênus</h3>
+                <p>É o planeta mais quente, por causa da atmosfera densa de gás carbônico.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=600"
+                alt="Foto do planeta Terra" loading="lazy">
+            <div class="frase_card">
+                <h3>Terra</h3>
+                <p>O único planeta conhecido com vida e com água líquida na superfície.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/OSIRIS_Mars_true_color.jpg?width=600"
+                alt="Foto do planeta Marte" loading="lazy">
+            <div class="frase_card">
+                <h3>Marte</h3>
+                <p>O planeta vermelho abriga o Monte Olimpo, o maior vulcão do sistema solar.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_by_Cassini-Huygens.jpg?width=600"
+                alt="Foto do planeta Júpiter" loading="lazy">
+            <div class="frase_card">
+                <h3>Júpiter</h3>
+                <p>O maior de todos: caberiam mais de mil Terras dentro dele. Sua grande mancha vermelha é uma
+                    tempestade que dura séculos.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_during_Equinox.jpg?width=600"
+                alt="Foto do planeta Saturno" loading="lazy">
+            <div class="frase_card">
+                <h3>Saturno</h3>
+                <p>Famoso pelos anéis de gelo e rocha. É tão pouco denso que, em teoria, boiaria na água.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uranus2.jpg?width=600"
+                alt="Foto do planeta Urano" loading="lazy">
+            <div class="frase_card">
+                <h3>Urano</h3>
+                <p>Gira praticamente deitado, com o eixo inclinado em cerca de 98 graus.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neptune.jpg?width=600"
+                alt="Foto do planeta Netuno" loading="lazy">
+            <div class="frase_card">
+                <h3>Netuno</h3>
+                <p>O mais distante do Sol, com ventos que podem passar de 2.000 km/h.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        // ===== Vídeo de fundo + diagnóstico (pode apagar este bloco depois que funcionar) =====
+        const video = document.getElementById("video-fundo");
+        const aviso = document.getElementById("aviso");
+
+        function mostrar(texto, erro) {
+            aviso.hidden = false;
+            aviso.textContent = texto;
+            aviso.classList.toggle("erro", !!erro);
+        }
+
+        video.muted = true;
+
+        function erroVideo() {
+            mostrar(
+                "ERRO: o navegador não encontrou/abriu o vídeo em: " + (video.currentSrc || "video/planetas.mp4") +
+                " — confira se a pasta 'video' está AO LADO do index.html e se o arquivo se chama exatamente planetas.mp4 " +
+                "(cuidado com planetas.mp4.mp4).",
+                true
+            );
+        }
+
+        // O evento "error" dispara no <source> e não "sobe" até o <video>; por isso usamos captura (true).
+        video.addEventListener("error", erroVideo, true);
+
+        // Garantia extra: se em 4 segundos o vídeo ainda não tem dados, avisa.
+        setTimeout(function () {
+            if (video.readyState < 2 && aviso.classList.contains("erro") === false) { erroVideo(); }
+        }, 4000);
+
+        // Autoplay bloqueado? Um clique em qualquer lugar da página inicia o vídeo.
+        function tentarTocar() {
+            video.play().then(function () {
+                mostrar("Versão 3 · vídeo tocando normalmente.", false);
+                setTimeout(function () { aviso.hidden = true; }, 5000);
+            }).catch(function () {
+                mostrar("O navegador bloqueou o autoplay. Clique em qualquer lugar da página para iniciar o vídeo.", true);
+                document.addEventListener("click", tentarTocar, { once: true });
+            });
+        }
+
+        video.addEventListener("loadeddata", tentarTocar);
+        tentarTocar();
+    </script>
+</body>
+
+</html>

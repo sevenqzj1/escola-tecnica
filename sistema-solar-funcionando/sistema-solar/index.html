@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conheça os oito planetas do Sistema Solar.">
+    
+    
+
+    <title>Sistema Solar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+
+<body>
+
+    <main>
+
+    
+        <section class="hero" id="inicio" aria-labelledby="chamada-principal">
+
+            <video
+                class="video-fundo"
+                id="video-fundo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+                tabindex="-1">
+                
+                <source src="video/planetas.mp4" type="video/mp4">
+
+            </video>
+
+
+            <audio
+                class="audio"
+                id="audio1"
+                autoplay
+                loop
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+                tabindex="-1">
+
+                <source src="audio/audio1.mp3" type="audio/mpeg">
+
+            </audio>
+            
+
+
+            <header class="topo">
+
+                <a class="titulo" href="#inicio" aria-label="Sistema Solar - início">
+                    <span class="t1">Sistema</span>
+                    <span class="t2">Solar</span>
+                </a>
+
+                <nav class="menu" aria-label="Navegação principal">
+
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#planetas">Planetas</a></li>
+                    </ul>
+
+                </nav>
+
+            </header>
+
+            <div class="frase">
+
+                <h1 id="chamada-principal" class="t1">
+                    Oito mundos,
+                </h1>
+
+                <p class="t2">
+                    girando ao redor de uma única estrela
+                </p>
+
+                <a class="botao" href="#planetas">
+                    Conheça os planetas
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="sobre" id="planetas" aria-labelledby="titulo-planetas">
+
+            <div class="secao-cabecalho">
+
+                <p class="sobretitulo">
+                    Explore o universo
+                </p>
+
+                <h2 id="titulo-planetas">
+                    Os planetas do <span>Sistema Solar</span>
+                </h2>
+
+                <p>
+                    Conheça um pouco sobre cada um dos oito mundos que orbitam o Sol.
+                </p>
+
+            </div>
+
+
+            <div class="grade-planetas">
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_in_true_color.jpg?width=600"
+                        alt="Planeta Mercúrio"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Mercúrio</h3>
+
+                        <p>
+                            O menor planeta e o mais próximo do Sol.
+                            Um ano lá dura só 88 dias terrestres.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Venus-real_color.jpg?width=600"
+                        alt="Planeta Vênus"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Vênus</h3>
+
+                        <p>
+                            É o planeta mais quente, por causa da atmosfera
+                            densa de gás carbônico.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=600"
+                        alt="Planeta Terra visto do espaço"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Terra</h3>
+
+                        <p>
+                            O único planeta conhecido com vida e com água
+                            líquida na superfície.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/OSIRIS_Mars_true_color.jpg?width=600"
+                        alt="Planeta Marte"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Marte</h3>
+
+                        <p>
+                            O planeta vermelho abriga o Monte Olimpo,
+                            o maior vulcão do Sistema Solar.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_by_Cassini-Huygens.jpg?width=600"
+                        alt="Planeta Júpiter"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Júpiter</h3>
+
+                        <p>
+                            O maior de todos: caberiam mais de mil Terras
+                            dentro dele. Sua Grande Mancha Vermelha é
+                            uma tempestade gigantesca.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_during_Equinox.jpg?width=600"
+                        alt="Planeta Saturno e seus anéis"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Saturno</h3>
+
+                        <p>
+                            Famoso pelos anéis de gelo e rocha.
+                            É tão pouco denso que, em teoria,
+                            boiaria na água.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Uranus2.jpg?width=600"
+                        alt="Planeta Urano"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Urano</h3>
+
+                        <p>
+                            Gira praticamente deitado, com o eixo
+                            inclinado em cerca de 98 graus.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Neptune.jpg?width=600"
+                        alt="Planeta Netuno"
+                        loading="lazy">
+
+                    <div class="frase_card">
+
+                        <h3>Netuno</h3>
+
+                        <p>
+                            O mais distante do Sol, com ventos extremamente
+                            velozes que podem passar de 2.000 km/h.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="secao-rodape">
+                        <p>
+                            Fonte:
+                            <a href="https://pt.wikipedia.org/wiki/Planeta"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Wikipedia
+                            </a>
+                        </p>
+            </div>
+
+        </section>
+
+        
+
+    </main>
+
+
+    <footer class="rodape">
+
+        <p>
+            Uma viagem pelos oito planetas do Sistema Solar
+        </p>
+
+        <a href="#inicio">
+            Voltar ao início ↑
+        </a>
+
+    </footer>
+
+</body>
+
+</html>
